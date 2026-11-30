@@ -3,6 +3,7 @@ import "./Editor.css";
 import { emotionList, getFormattedDate } from "../util";
 import Button from "./Button";
 import { useNavigate } from "react-router-dom";
+import EmotionItem from "./EmotionItem";
 
 function Editor({onSubmit}) {
 
@@ -47,6 +48,16 @@ function Editor({onSubmit}) {
         navigate(-1); //한 페이지 뒤로가기
     }
 
+    //클릭된 감정 이미지 id값->state의 emotionId값으로 대입시키는 이벤트 핸들러 
+    function handleChangeEmotion(emotionId) { //사용자가 클릭한 감정이미지의 번호가 인수로 입력->emotionId
+        setState(
+            {   
+                ...state,
+                emotionId : emotionId
+            }    
+        );
+    }
+
 
     return (
         <div className="Editor">
@@ -59,10 +70,7 @@ function Editor({onSubmit}) {
             <div className="editor_section">
                 <h4>오늘의 감정</h4>
                 <div className="input_wrapper emotion_list_wrapper">
-                    {emotionList.map((item)=>(
-                            <img key={item.id} alt={`emotion${item.id}`} src={item.img} />
-                        )
-                    )}
+                    <EmotionItem key={item.id} onClick={handleChangeEmotion} isSelected={item.id === state.id} />                    
                 </div>
             </div>
             <div className="editor_section">
