@@ -50,10 +50,11 @@ function Editor({onSubmit}) {
 
     //클릭된 감정 이미지 id값->state의 emotionId값으로 대입시키는 이벤트 핸들러 
     function handleChangeEmotion(emotionId) { //사용자가 클릭한 감정이미지의 번호가 인수로 입력->emotionId
+        // console.log(emotionId);
         setState(
-            {   
+            {                   
                 ...state,
-                emotionId : emotionId
+                emotionId
             }    
         );
     }
@@ -70,7 +71,11 @@ function Editor({onSubmit}) {
             <div className="editor_section">
                 <h4>오늘의 감정</h4>
                 <div className="input_wrapper emotion_list_wrapper">
-                    <EmotionItem key={item.id} onClick={handleChangeEmotion} isSelected={item.id === state.id} />                    
+                    {emotionList.map((item)=>(
+                        <EmotionItem key={item.id} {...item} onClick={handleChangeEmotion} isSelected={item.id === state.emotionId} />                    
+                    )
+                    )}
+                                        
                 </div>
             </div>
             <div className="editor_section">
