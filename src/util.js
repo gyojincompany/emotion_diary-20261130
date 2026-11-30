@@ -22,7 +22,7 @@ export function getEmotionImgById(emotionId) {
         default:
             return null;    
     }
-}
+};
 
 export function getFormattedDate(targetDate) {
 
@@ -39,4 +39,34 @@ export function getFormattedDate(targetDate) {
     }
 
     return `${year}-${month}-${date}`;
-}
+};
+
+//5개의 감정 이미지 객체를 정의 -> 감정 이미지 리스트 정의 -> 함수 x
+export const emotionList = 
+    [
+        {
+            id : 1,
+            name : "완전 좋음",
+            img : getEmotionImgById(1)
+        },
+        {
+            id : 2,
+            name : "좋음",
+            img : getEmotionImgById(2)
+        },
+        {
+            id : 3,
+            name : "그럭 저럭",
+            img : getEmotionImgById(3)
+        },
+        {
+            id : 4,
+            name : "나쁨",
+            img : getEmotionImgById(4)
+        },
+        {
+            id : 5,
+            name : "끔찍한",
+            img : getEmotionImgById(5)
+        }
+    ]

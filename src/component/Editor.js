@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./Editor.css";
-import { getFormattedDate } from "../util";
+import { emotionList, getFormattedDate } from "../util";
 import Button from "./Button";
 import { useNavigate } from "react-router-dom";
 
@@ -57,7 +57,13 @@ function Editor({onSubmit}) {
                 </div>
             </div>
             <div className="editor_section">
-                <h4>오늘의 감정 이미지 선택</h4>
+                <h4>오늘의 감정</h4>
+                <div className="input_wrapper emotion_list_wrapper">
+                    {emotionList.map((item)=>(
+                            <img key={item.id} alt={`emotion${item.id}`} src={item.img} />
+                        )
+                    )}
+                </div>
             </div>
             <div className="editor_section">
                 <h4>오늘의 일기</h4>
@@ -65,7 +71,7 @@ function Editor({onSubmit}) {
                     <textarea placeholder="오늘은 어땠나요?" value={state.content} onChange={handleChangeContent} />
                 </div>
             </div>
-            <div className="editor_section">
+            <div className="editor_section bottom_section">
                 <Button text={"취소하기"} onClick={handleOnGoBack} />
                 <Button text={"작성 완료"} type={"positive"} onClick={handleSubmit} />
             </div>
