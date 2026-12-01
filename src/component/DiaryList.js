@@ -18,7 +18,7 @@ function DiaryList({data}) { //일기들의 리스트를 만들어주는 컴포�
 
     useEffect(()=>{ //data(일기) 또는 sortType(정렬 방식)이 변경되면 함수 실행
         function compare(a, b) { //a, b 일기 객체
-            if(sortType === "latest") {
+            if(sortType !== "latest") {
                 return Number(b.date) - Number(a.date); //내림차순 정렬
             } else {
                 return Number(a.date) - Number(b.date); //오름차순 정렬

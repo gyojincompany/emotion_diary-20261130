@@ -13,14 +13,14 @@ function useDiary(id) {
 
     useEffect(()=>{
         const matchDiary = data.find((item)=>(
-            item.id === id //모든 일기 리스트에서 사용자가 클릭한 일기 가져오기
+            String(item.id) === String(id) //모든 일기 리스트에서 사용자가 클릭한 일기 가져오기
         ));
         
         if(matchDiary) { //사용자가 클릭한 id의 일기가 존재함
             setDiary(matchDiary);
         } else { //사용자가 클릭한 id의 일기가 존재하지 않음
             alert("선택하신 일기가 존재하지 않습니다.");
-            navigate("/");
+            navigate("/", {replace: true});
         }
 
     },[id, data]);

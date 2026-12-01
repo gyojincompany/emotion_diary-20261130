@@ -51,7 +51,7 @@ function Editor({initData, onSubmit}) {
 
     //작성완료 버튼 클릭시 호출되는 이벤트 핸들러->새로 만들어진 일기 객체(state)를 제출
     function handleSubmit() {
-        onSubmit(state);
+        onSubmit(state); //새 일기 객체 제출
     }
 
     //취소버튼 클릭시 호출되는 이벤트 핸들러->웹 브라우저의 뒤로가기 버튼과 동일한 기능 구현
