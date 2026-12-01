@@ -4,7 +4,7 @@ import Home from './pages/Home';
 import New from './pages/New';
 import Diary from './pages/Diary';
 import Edit from './pages/Edit';
-import { act, useEffect, useReducer, useRef, useState } from 'react';
+import React, { useEffect, useReducer, useRef, useState } from 'react';
 
 function reducer(state, action) { //실제 상태변화 코드 호출 함수, state->기존 일기 리스트
   switch (action.type) {
@@ -53,11 +53,16 @@ const mockData = [
     }
   ]
 
+export const DiaryStateContext = React.createContext(); //컨텍스트 선언->컴포넌트의 외부에 선언!!
+export const DiaryDispatchContext = React.createContext();
+
 function App() {
 
   const [data, dispatch] = useReducer(reducer, []);
   const idRef = useRef(0); //일기의 id값
   const [isDataLoaded, setIsDataLoaded] = useState(false);
+
+  
 
   useEffect(()=>{
     dispatch({
@@ -108,14 +113,22 @@ function App() {
       return <div>데이터를 불러오는 중입니다...</div>
   } else {
     return (
-    <div className="App">
-      <Routes>
-        <Route path='/' element={<Home />} />
-        <Route path='/new' element={<New />} />
-        <Route path='/diary/:id' element={<Diary />} />
-        <Route path='/edit' element={<Edit />} />
-      </Routes>     
-    </div>
+      <DiaryStateContext.Provider value={data}>
+        <DiaryDispatchContext.Provider value={
+          {
+            onCreate, onUpdate, onDelete
+          }
+        } >
+          <div className="App">
+            <Routes>
+              <Route path='/' element={<Home />} />
+              <Route path='/new' element={<New />} />
+              <Route path='/diary/:id' element={<Diary />} />
+              <Route path='/edit' element={<Edit />} />
+            </Routes>     
+          </div>
+        </DiaryDispatchContext.Provider>
+      </DiaryStateContext.Provider>
   );
   }  
 }
