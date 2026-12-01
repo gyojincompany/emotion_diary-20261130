@@ -3,6 +3,7 @@ import Header from "../component/Header";
 import Button from "../component/Button";
 import useDiary from "../hook/useDiary";
 import { getFormattedDate } from "../util";
+import Viewer from "../component/Viewer";
 
 function Diary() {
 
@@ -28,9 +29,10 @@ function Diary() {
         const title = `${getFormattedDate(new Date(Number(date)))} 기록`;
         return (
             <div>
-            <Header title={title} 
-                leftChild={<Button text={"◀ 뒤로가기"} onClick={goBack} />}
-                rightChild={<Button text={"수정하기"} onClick={goEdit} />} />
+                <Header title={title} 
+                    leftChild={<Button text={"◀ 뒤로가기"} onClick={goBack} />}
+                    rightChild={<Button text={"수정하기"} onClick={goEdit} />} />
+                <Viewer emotionId={emotionId} content={content} />    
             </div>
         );
     } else {
