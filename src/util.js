@@ -70,3 +70,14 @@ export const emotionList =
             img : getEmotionImgById(5)
         }
     ]
+
+
+//날짜를 넣으면 해당 날짜의 월의 시작일(0시)과 끝나는 일(11시59분59초)을 만들어서 반환해주는 함수
+export function getMonthRangeByDate(date) {
+    const beginTimeStamp = new Date(date.getFullYear(), date.getMonth(), 1).getTime(); 
+    //해당 날짜의 월의 시작날짜(ex:12월->12월1일 0시)
+    const endTimeStamp = new Date(date.getFullYear(), date.getMonth()+1, 0,23,59,59).getTime(); 
+    //해당 날짜의 월의 마지막날짜(ex:12월->12월31일 11시59분59초)
+
+    return {beginTimeStamp, endTimeStamp};
+}

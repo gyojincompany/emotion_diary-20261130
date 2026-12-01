@@ -35,19 +35,19 @@ function reducer(state, action) { //실제 상태변화 코드 호출 함수, st
 const mockData = [
     {
       id:"mock1",
-      data:new Date().getTime(),
+      data:new Date().getTime() - 1, //최근글
       content: "mock1",
       emotionId:1
     },
     {
       id:"mock2",
-      data:new Date().getTime(),
+      data:new Date().getTime() - 2, //그 다음글
       content: "mock2",
       emotionId:2
     },
     {
       id:"mock3",
-      data:new Date().getTime(),
+      data:new Date().getTime() - 3, //제일 오래된 글
       content: "mock3",
       emotionId:3
     }
@@ -109,7 +109,7 @@ function App() {
     });
   }
 
-  if(isDataLoaded) {
+  if(!isDataLoaded) {
       return <div>데이터를 불러오는 중입니다...</div>
   } else {
     return (
@@ -124,7 +124,7 @@ function App() {
               <Route path='/' element={<Home />} />
               <Route path='/new' element={<New />} />
               <Route path='/diary/:id' element={<Diary />} />
-              <Route path='/edit' element={<Edit />} />
+              <Route path='/edit/:id' element={<Edit />} />
             </Routes>     
           </div>
         </DiaryDispatchContext.Provider>
