@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Button from "./Button";
 import "./DiaryList.css"
 import { useNavigate } from "react-router-dom";
+import DiaryItem from "./DiaryItem";
 
 const sortOptionList = [
     {value:"latest", name:"최신순"},
@@ -9,6 +10,7 @@ const sortOptionList = [
 ];
 
 function DiaryList({data}) { //일기들의 리스트를 만들어주는 컴포넌트, data->리스트로 만들어야할 일기객체 배열
+    
 
     const [sortType, setSortType] = useState("latest"); //일기들의 정렬 타입을 state로 선언
     const navigate = useNavigate();
@@ -52,6 +54,11 @@ function DiaryList({data}) { //일기들의 리스트를 만들어주는 컴포�
                 <div className="right_col">
                     <Button type={"positive"} text={"새 일기 쓰기"} onClick={onClickNew} />
                 </div>
+            </div>
+            <div className="list_wrapper">
+                {sortedData.map((item)=>(
+                    <DiaryItem key={item.id} {...item} />
+                ))}
             </div>
         </div>
     )

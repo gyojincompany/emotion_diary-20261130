@@ -35,19 +35,19 @@ function reducer(state, action) { //실제 상태변화 코드 호출 함수, st
 const mockData = [
     {
       id:"mock1",
-      data:new Date().getTime() - 1, //최근글
+      date:new Date().getTime() - 1, //최근글
       content: "mock1",
       emotionId:1
     },
     {
       id:"mock2",
-      data:new Date().getTime() - 2, //그 다음글
+      date:new Date().getTime() - 2, //그 다음글
       content: "mock2",
       emotionId:2
     },
     {
       id:"mock3",
-      data:new Date().getTime() - 3, //제일 오래된 글
+      date:new Date().getTime() - 3, //제일 오래된 글
       content: "mock3",
       emotionId:3
     }

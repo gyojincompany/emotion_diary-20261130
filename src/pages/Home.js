@@ -11,7 +11,8 @@ function Home() {
     const [pivotDate, setPivotDate] = useState(new Date()); //pivotDate는 초깃값이 오늘 날짜
     const data = useContext(DiaryStateContext); //data->일기 리스트
     //Home 컴포넌트가 속한 context 그룹이 DiaryStateContext에서 전달받은 data 값 가져오기
-
+    
+    
     //필터링한 일기를 저장할 state 선언
     const [filteredData, setFilteredData] = useState([]);
     //filterData->필터링된(해당 pivotDate에 해당하는 일기) 일기들
@@ -45,6 +46,8 @@ function Home() {
             new Date(pivotDate.getFullYear(), pivotDate.getMonth()-1)
         );
     }
+
+    // console.log(filteredData[0]);
 
     return (        
         <div>            

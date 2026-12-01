@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import "./DiaryItem.css";
 import { getEmotionImgById } from "../util";
+import Button from "./Button";
 
 function DiaryItem({id, emotionId, content, date}) {
 
@@ -19,19 +20,18 @@ function DiaryItem({id, emotionId, content, date}) {
     return (
         <div className="DiaryItem">
             <div onClick={goDetail} className={["img section", `img_section_${emotionId}`].join(" ")} >
-                <img alt={`emotion${emotionId}`} src={getEmotionImgById} />
+                <img alt={`emotion${emotionId}`} src={getEmotionImgById(emotionId)} />
             </div>
             <div onClick={goDetail} className="info_section" >
                 <div className="date_wrapper">
-                    {new Date((parseInt(date)).toLocaleString())}
+                    {new Date(parseInt(date)).toLocaleDateString()}
                 </div>
                 <div className="content_wrapper">
                     {content.slice(0,25)}
                 </div>
             </div>
-            <div className="button_section">
-               
-               <Button onClick={goEdit} text={수정하기} />
+            <div className="button_section">               
+               <Button onClick={goEdit} text={"수정하기"} />
             </div>
         </div>
     );
