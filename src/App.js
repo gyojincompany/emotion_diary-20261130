@@ -67,7 +67,7 @@ function App() {
   useEffect(()=>{
     dispatch({
       type:"INIT",
-      data:mockData //더미 일기 리스트
+      data:[] //더미 일기 리스트
     });
     setIsDataLoaded(true);
   },[]); //의존성배열 []->마운트 될때 실행
