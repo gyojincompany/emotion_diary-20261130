@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Editor.css";
 import { emotionList, getFormattedDate } from "../util";
 import Button from "./Button";
 import { useNavigate } from "react-router-dom";
 import EmotionItem from "./EmotionItem";
 
-function Editor({onSubmit}) {
+function Editor({initData, onSubmit}) {
 
     const navigate = useNavigate();
 
@@ -38,17 +38,7 @@ function Editor({onSubmit}) {
         );
     }
 
-    //작성완료 버튼 클릭시 호출되는 이벤트 핸들러->만들어진 일기 객체(state)를 제출
-    function handleSubmit() {
-        onSubmit(state);
-    }
-
-    //취소버튼 클릭시 호출되는 이벤트 핸들러->웹 브라우저의 뒤로가기 버튼과 동일한 기능 구현
-    function handleOnGoBack() {
-        navigate(-1); //한 페이지 뒤로가기
-    }
-
-    //클릭된 감정 이미지 id값->state의 emotionId값으로 대입시키는 이벤트 핸들러 
+    //클릭하여 감정 이미지 변경->id값->state의 emotionId값으로 대입시키는 이벤트 핸들러 
     function handleChangeEmotion(emotionId) { //사용자가 클릭한 감정이미지의 번호가 인수로 입력->emotionId
         // console.log(emotionId);
         setState(
@@ -58,6 +48,27 @@ function Editor({onSubmit}) {
             }    
         );
     }
+
+    //작성완료 버튼 클릭시 호출되는 이벤트 핸들러->새로 만들어진 일기 객체(state)를 제출
+    function handleSubmit() {
+        onSubmit(state);
+    }
+
+    //취소버튼 클릭시 호출되는 이벤트 핸들러->웹 브라우저의 뒤로가기 버튼과 동일한 기능 구현
+    function handleOnGoBack() {
+        navigate(-1); //한 페이지 뒤로가기
+    }
+
+    useEffect(()=> {
+        if(initData) {
+            setState({
+                ...initData,
+                date: getFormattedDate(new Date(parseInt(initData.date)))
+            }
+            )
+        };
+
+    }, [initData]);
 
 
     return (
