@@ -13,13 +13,13 @@ function reducer(state, action) { //실제 상태변화 코드 호출 함수, st
     
     case "UPDATE": { //향상된 for문-> for(배열 요소 한개를 받아주는 데이터 타입과 변수 이름 : 배열 이름) -> for(item : state)
       return state.map((item)=>
-        item.id === action.data.id ? {...action.data} : item
+        item.id === action.data.id ? {...action.data} : item        
       ); //수정한 일기 객체로 교환한 일기 리스트를 새로 만들어서 반환  
     }      
 
-    case "DELETE": { //일기 리스트에서 일기의 id와 삭제하려는 일기의 id가 같은 일기객체를 제외한 일기 리스트를 반환
+    case "DELETE": { //일기 리스트에서 일기의 id와 삭제하려는 일기의 id가 같은 일기객체를 제외한 일기 리스트를 반환      
       return state.filter((item)=> //filter->조건에 맞는 아이템들만 선택하여 배열로 반환
-        item.id !== action.targetId
+        String(item.id) !== String(action.data.targetId)
       );
     }
 
@@ -100,7 +100,7 @@ function App() {
   }
 
   //기존 일기 삭제 함수
-  function onDelete(targetId) {
+  function onDelete(targetId) {    
     dispatch({
       type : "DELETE",
       data : {
