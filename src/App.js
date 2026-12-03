@@ -85,7 +85,7 @@ function App() {
     //백엔드에 새로운 일기 객체를 보내서 db에 저장하고, db에서 반환한 일기 객체를 다시 받아오기
     const res = await axios.post("http://localhost:8080/api/diary",
       {
-        date: new Date(date).getTime(),
+        date: new Date().getTime(),
         content,
         emotionId
       }
@@ -103,7 +103,7 @@ function App() {
 
     const res = await axios.put(`http://localhost:8080/api/diary/${targetId}`,
       {
-        date: new Date(date).getTime(), //수정된 시간으로 일기의 시간이 수정
+        date: new Date().getTime(), //수정된 시간으로 일기의 시간이 수정
         content,
         emotionId
       }
