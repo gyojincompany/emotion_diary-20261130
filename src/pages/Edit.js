@@ -15,9 +15,9 @@ function Edit() {
 
     //삭제하기 버튼 이벤트 핸들러
     function onClickDelete() {
-        if(window.confirm("일기를 삭제할까요? 다시 복구되지 않습니다")) { //확인->true가 반환, 취소->false
-            onDelete(id);
+        if(window.confirm("일기를 삭제할까요? 다시 복구되지 않습니다")) { //확인->true가 반환, 취소->false            
             navigate("/", {replace:true});
+            onDelete(id);
         }
     }
 

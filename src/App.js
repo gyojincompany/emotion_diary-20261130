@@ -5,6 +5,7 @@ import New from './pages/New';
 import Diary from './pages/Diary';
 import Edit from './pages/Edit';
 import React, { useEffect, useReducer, useRef, useState } from 'react';
+import axios from 'axios';
 
 function reducer(state, action) { //실제 상태변화 코드 호출 함수, state->기존 일기 리스트
   switch (action.type) {
@@ -59,43 +60,58 @@ export const DiaryDispatchContext = React.createContext();
 function App() {
 
   const [data, dispatch] = useReducer(reducer, []);
-  const idRef = useRef(0); //일기의 id값
+  // const idRef = useRef(0); //일기의 id값
   const [isDataLoaded, setIsDataLoaded] = useState(false);
 
   
 
   useEffect(()=>{
-    dispatch({
+
+    axios.get("http://localhost:8080/api/diary")
+    .then((res) => {
+      dispatch({
       type:"INIT",
-      data:[] //더미 일기 리스트
+      data:res.data //DB에서 불러온 모든 일기 리스트
     });
-    setIsDataLoaded(true);
+      setIsDataLoaded(true);
+    })
+    .catch(()=>setIsDataLoaded(true));
+    
   },[]); //의존성배열 []->마운트 될때 실행
 
   //새 일기 생성 함수
-  function onCreate(date, content, emotionId) {
+  const onCreate = async (date, content, emotionId) => {
+
+    //백엔드에 새로운 일기 객체를 보내서 db에 저장하고, db에서 반환한 일기 객체를 다시 받아오기
+    const res = await axios.post("http://localhost:8080/api/diary",
+      {
+        date: new Date(date).getTime(),
+        content,
+        emotionId
+      }
+    );
+
+    //reducer 함수에 db에서 받아온 일기 객체를 전달해주기
     dispatch({
       type : "CREATE",
-      data : {
-        id:idRef.current,
-        date:new Date(date).getTime(),
-        emotionId,
-        content
-      }
-    });
-    idRef.current = idRef.current + 1; //새 일기 객체가 만들어진 후 id값 1증가
+      data : res.data
+    });    
   }
 
   //기존 일기 수정 함수
-  function onUpdate(targetId, date, content, emotionId) {
-    dispatch({
-      type : "CREATE",
-      data : {
-        id:targetId,
-        date:new Date(date).getTime(),
-        emotionId,
-        content
+  const onUpdate = async (targetId, date, content, emotionId) => {
+
+    const res = await axios.put(`http://localhost:8080/api/diary/${targetId}`,
+      {
+        date: new Date(date).getTime(), //수정된 시간으로 일기의 시간이 수정
+        content,
+        emotionId
       }
+    )
+
+    dispatch({
+      type : "UPDATE",
+      data : res.data
     });
   }
 
